@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-900: #0a1628;
+  --color-navy-800: #0f1f3a;
+  --color-navy-700: #152a4d;
+  --color-navy-600: #1d3a66;
+  --color-navy-500: #2a5298;
+  --color-navy-400: #3b6cb8;
+  --color-navy-300: #5a8fd4;
+  --color-navy-200: #8bb5e8;
+  --color-navy-100: #c5daf5;
+  --color-navy-50: #e8f0fb;
+  --color-gold-500: #d4a843;
+  --color-gold-400: #e0b85a;
+  --color-gold-300: #eccd7a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #0a1628;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.arabic-font {
+  font-family: 'Segoe UI', 'Dubai', 'Janna LT', sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a1628;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a5298;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b6cb8;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #8bb5e8 50%, #d4a843 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(15, 31, 58, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Card hover glow */
+.card-glow {
+  transition: all 0.4s ease;
+}
+
+.card-glow:hover {
+  box-shadow: 0 0 30px rgba(42, 82, 152, 0.3);
+  border-color: rgba(42, 82, 152, 0.5);
+}
+
+/* Animated background */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delay {
+  animation: float 6s ease-in-out 3s infinite;
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes partnersMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes partnersMarqueeReverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.partners-marquee {
+  animation: partnersMarquee 28s linear infinite;
+}
+
+.partners-marquee-reverse {
+  animation: partnersMarqueeReverse 28s linear infinite;
+}
+
+.partners-marquee:hover,
+.partners-marquee-reverse:hover {
+  animation-play-state: paused;
+}
